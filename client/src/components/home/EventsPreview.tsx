@@ -45,7 +45,7 @@ export default function EventsPreview() {
               <Link
                 key={e._id}
                 href={`/events/${e._id}`}
-                className="group rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1"
+                className="lp-content-card group rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1"
                 style={{
                   background: 'rgba(13, 17, 38, 0.55)',
                   border: '1px solid rgba(0,240,255,0.12)',

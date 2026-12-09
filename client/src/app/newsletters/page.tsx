@@ -40,7 +40,7 @@ export default function NewslettersPage() {
               onClick={() =>
                 api(`/api/newsletters/${n._id}`).then(setActive).catch(() => {})
               }
-              className="text-left group rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1"
+              className="lp-content-card text-left group rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1"
               style={{
                 background: 'rgba(13,17,38,0.55)',
                 border: '1px solid rgba(162,0,255,0.18)',
@@ -95,11 +95,7 @@ export default function NewslettersPage() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="max-w-3xl mx-auto my-10 rounded-2xl p-8 sm:p-12"
-            style={{
-              background: 'rgba(13,17,38,0.9)',
-              border: '1px solid rgba(0,240,255,0.2)',
-            }}
+            className="lp-panel max-w-3xl mx-auto my-10 rounded-2xl p-6 sm:p-12"
           >
             <h2
               className="font-display text-2xl sm:text-3xl font-bold mb-6 text-center"

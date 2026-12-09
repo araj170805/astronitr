@@ -38,7 +38,7 @@ export default function ContactSection() {
         ) : (
           <form
             onSubmit={submit}
-            className="rounded-2xl p-8 space-y-5"
+            className="lp-form rounded-2xl p-6 sm:p-8 space-y-5"
             style={{
               background: 'rgba(13,17,38,0.55)',
               border: '1px solid rgba(0,240,255,0.12)',

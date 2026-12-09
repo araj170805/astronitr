@@ -1,34 +1,35 @@
 @import "tailwindcss";
 
-/* Minimal palette: warm ink background, off-white text, ONE amber accent.
-   Old token names are kept (remapped) so existing classes like
-   text-neon-cyan automatically pick up the new look. */
 @theme {
-  --color-ink:            #050711;
-  --color-surface:        #0b1020;
-  --color-line:           rgba(255, 255, 255, 0.08);
-  --color-fg:             #f8fafc;
-  --color-muted:          #94a3b8;
-  --color-accent:         #38bdf8;
+  --color-ink: var(--background);
+  --color-surface: #0c1426;
+  --color-line: rgba(159, 184, 224, 0.15);
+  --color-fg: var(--foreground);
+  --color-muted: #9aa8c3;
+  --color-accent: #65d9ff;
 
-  /* legacy aliases -> new palette */
-  --color-space-black:    var(--color-ink);
-  --color-cosmic-blue:    var(--color-surface);
-  --color-neon-cyan:      #38bdf8;
-  --color-purple-nebula:  #8b5cf6;
-  --color-blue-accent:    #38bdf8;
-  --color-soft-white:     var(--color-fg);
-
+  --color-space-black: var(--color-ink);
+  --color-cosmic-blue: var(--color-surface);
+  --color-neon-cyan: #65d9ff;
+  --color-purple-nebula: #927dff;
+  --color-blue-accent: #65d9ff;
+  --color-soft-white: var(--color-fg);
   --color-background: var(--color-ink);
   --color-foreground: var(--color-fg);
 
   --font-display: var(--font-instrument), Georgia, serif;
-  --font-sans:    var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
 :root {
-  --background: #050711;
-  --foreground: #f8fafc;
+  color-scheme: dark;
+  --background: #050814;
+  --foreground: #f0f4ff;
+  --accent-cyan: #65d9ff;
+  --accent-violet: #927dff;
+  --text-muted: #9aa8c3;
+  --surface: rgba(12, 20, 38, 0.72);
+  --surface-line: rgba(159, 184, 224, 0.15);
 }
 
 *,
@@ -39,10 +40,14 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background: var(--background);
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(39, 67, 123, 0.12), transparent 44%),
+    var(--background);
   color: var(--foreground);
   font-family: var(--font-inter), system-ui, sans-serif;
   overflow-x: hidden;
@@ -51,30 +56,60 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Instrument Serif only ships a regular weight: stop fake-bold */
 .font-display {
   font-weight: 400 !important;
   letter-spacing: -0.015em;
 }
 
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--background); }
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050814;
+}
+
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(154, 168, 195, 0.3);
   border-radius: 99px;
 }
-::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.3); }
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(101, 217, 255, 0.52);
+}
 
 ::selection {
-  background: rgba(56,189,248,0.3);
-  color: #ffffff;
+  background: rgba(101, 217, 255, 0.28);
+  color: #fff;
 }
 
 :focus-visible {
-  outline: 2px solid rgba(56,189,248, 0.7);
+  outline: 2px solid rgba(101, 217, 255, 0.8);
   outline-offset: 3px;
 }
 
 spline-viewer::part(watermark) {
   display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

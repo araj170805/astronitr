@@ -49,7 +49,7 @@ export default function NewsSection() {
                 href={a.url || '#'}
                 target="_blank"
                 rel="noreferrer"
-                className="group rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 block"
+                className="lp-content-card group rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 block"
                 style={{
                   background: 'rgba(13,17,38,0.55)',
                   border: '1px solid rgba(0,240,255,0.12)',

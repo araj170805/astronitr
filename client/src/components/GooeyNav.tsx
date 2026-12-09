@@ -62,6 +62,7 @@ export default function GooeyNav({ items, activeIndex = -1 }: NavProps) {
               href={item.href}
               className="block px-4 py-2 text-[13px] font-medium tracking-wide transition-colors duration-200"
               style={{ color: i === target || i === activeIndex ? '#f8fafc' : '#94a3b8' }}
+              aria-current={i === activeIndex ? 'page' : undefined}
             >
               {item.label}
             </Link>

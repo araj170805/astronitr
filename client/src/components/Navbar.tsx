@@ -17,11 +17,16 @@ const NAV_ITEMS = [
   { label: 'Contact', href: '/contact' },
 ];
 
-const solid: React.CSSProperties = { background: '#f8fafc', color: '#050711' };
+const solid: React.CSSProperties = {
+  background: 'linear-gradient(105deg, #8ee8ff, #9b8cff)',
+  color: '#07101f',
+  border: '1px solid rgba(190,225,255,0.34)',
+  boxShadow: '0 10px 28px -20px rgba(101,217,255,0.9)',
+};
 const ghost: React.CSSProperties = {
-  border: '1px solid rgba(255,255,255,0.14)',
-  color: '#f8fafc',
-  background: 'transparent',
+  border: '1px solid rgba(159,184,224,0.2)',
+  color: '#e9efff',
+  background: 'rgba(12,20,38,0.46)',
 };
 
 export default function Navbar() {
@@ -48,7 +53,7 @@ export default function Navbar() {
 
   return (
     <header
-      className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+      className="site-header fixed top-0 left-0 right-0 z-50 transition-all duration-300"
       style={{
         background: filled ? 'rgba(5,7,17,0.72)' : 'transparent',
         backdropFilter: filled ? 'blur(16px) saturate(140%)' : 'none',
@@ -56,7 +61,7 @@ export default function Navbar() {
         borderBottom: filled ? '1px solid rgba(255,255,255,0.07)' : '1px solid transparent',
       }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-[4.5rem] flex items-center justify-between">
         <Link href="/" className="flex items-center gap-3 flex-shrink-0">
           <div className="relative w-7 h-7">
             <Image
@@ -111,9 +116,11 @@ export default function Navbar() {
         </div>
 
         <button
-          className="md:hidden p-2 rounded-lg transition-colors hover:bg-white/5"
+          className="site-menu-toggle md:hidden p-2 rounded-xl transition-colors hover:bg-white/5"
           style={{ color: '#f8fafc' }}
-          aria-label="Toggle menu"
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
           onClick={() => setMenuOpen((v) => !v)}
         >
           <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6}>
@@ -126,8 +133,11 @@ export default function Navbar() {
         </button>
       </div>
 
-      {menuOpen && (
-        <nav className="md:hidden px-6 pb-6 pt-2 flex flex-col">
+      <nav
+        id="mobile-navigation"
+        aria-label="Mobile navigation"
+        className={`mobile-navigation md:hidden px-6 pb-6 pt-2 flex flex-col ${menuOpen ? '' : 'hidden'}`}
+      >
           {NAV_ITEMS.map((item) => (
             <Link
               key={item.href}
@@ -164,8 +174,7 @@ export default function Navbar() {
               </Link>
             )}
           </div>
-        </nav>
-      )}
+      </nav>
     </header>
   );
 }

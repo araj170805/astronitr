@@ -61,20 +61,19 @@ const css = `
 }
 
 /* ---------- astronaut ---------- */
-/* Floats along the left and right edges and fades out while crossing
-   the top, so it never sits on top of centred content. */
+/* Floats along the right edge, away from the main copy. */
 @keyframes sb-astro-path {
-  0%   { transform: translate3d(3vw, 74vh, 0);  opacity: 0; }
-  6%   { opacity: 0.8; }
-  24%  { transform: translate3d(8vw, 40vh, 0);  opacity: 0.8; }
-  42%  { transform: translate3d(4vw, 16vh, 0);  opacity: 0.8; }
-  48%  { transform: translate3d(30vw, 6vh, 0);  opacity: 0; }
-  52%  { transform: translate3d(72vw, 6vh, 0);  opacity: 0; }
-  58%  { transform: translate3d(90vw, 16vh, 0); opacity: 0.8; }
-  76%  { transform: translate3d(86vw, 50vh, 0); opacity: 0.8; }
-  92%  { transform: translate3d(92vw, 80vh, 0); opacity: 0.8; }
-  96%  { transform: translate3d(95vw, 90vh, 0); opacity: 0; }
-  100% { transform: translate3d(3vw, 74vh, 0);  opacity: 0; }
+  0%   { transform: translate3d(95vw, 76vh, 0); opacity: 0; }
+  8%   { transform: translate3d(92vw, 61vh, 0); opacity: 0.74; }
+  24%  { transform: translate3d(91vw, 42vh, 0); opacity: 0.74; }
+  40%  { transform: translate3d(94vw, 22vh, 0); opacity: 0.74; }
+  48%  { transform: translate3d(97vw, 10vh, 0); opacity: 0; }
+  52%  { transform: translate3d(97vw, 10vh, 0); opacity: 0; }
+  60%  { transform: translate3d(94vw, 21vh, 0); opacity: 0.74; }
+  76%  { transform: translate3d(91vw, 43vh, 0); opacity: 0.74; }
+  92%  { transform: translate3d(93vw, 65vh, 0); opacity: 0.74; }
+  96%  { transform: translate3d(96vw, 76vh, 0); opacity: 0; }
+  100% { transform: translate3d(95vw, 76vh, 0); opacity: 0; }
 }
 @keyframes sb-astro-tumble {
   0%, 100% { transform: rotate(-14deg); }
@@ -113,7 +112,7 @@ const css = `
   .sb-blob, .sb-astro, .sb-astro-bob, .sb-astro-tumble,
   .sb-limb-a, .sb-limb-b, .sb-limb-c, .sb-limb-d,
   .sb-glint, .sb-light { animation: none; }
-  .sb-astro { opacity: 0.8; transform: translate3d(5vw, 40vh, 0); }
+  .sb-astro { opacity: 0.8; transform: translate3d(92vw, 22vh, 0); }
 }
 `;
 

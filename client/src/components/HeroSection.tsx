@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 
 const Arrow = () => (
@@ -10,7 +11,7 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden px-6 pt-28 pb-28"
+      className="lp-hero relative flex items-center overflow-hidden px-4 sm:px-6"
     >
       <div className="lp-hero-glow" aria-hidden />
       <div className="lp-orbits" aria-hidden>
@@ -20,42 +21,59 @@ export default function HeroSection() {
       </div>
       <div className="lp-horizon" aria-hidden />
 
-      <div className="relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center">
-        <span className="lp-badge lp-rise">
-          <i className="lp-pulse" />
-          Astronomy &amp; Astrophysics Club · NIT Rourkela
-        </span>
+      <div className="lp-hero-inner">
+        <div className="lp-hero-copy">
+          <span className="lp-badge lp-rise">
+            <i className="lp-pulse" />
+            Astronomy &amp; Astrophysics Club · NIT Rourkela
+          </span>
 
-        <h1
-          className="lp-display lp-rise mt-8 mb-7 uppercase"
-          style={{
-            color: 'var(--lp-fg)',
-            fontSize: 'clamp(2rem, 5.4vw, 4.8rem)',
-            lineHeight: 1.08,
-            letterSpacing: '0.02em',
-            textWrap: 'balance',
-            animationDelay: '120ms',
-          }}
-        >
-          Look beyond.
-          <br />
-          <span className="lp-grad">Discover the universe.</span>
-        </h1>
+          <h1 className="lp-display lp-hero-title lp-rise" style={{ animationDelay: '120ms' }}>
+            Look beyond.
+            <br />
+            <span className="lp-grad">Discover the universe.</span>
+          </h1>
 
-        <p
-          className="lp-rise lp-sub max-w-xl text-base sm:text-lg leading-relaxed mb-11"
-          style={{ animationDelay: '240ms' }}
-        >
-          Exploring the mysteries of the cosmos through astronomy, astrophysics, research, and curiosity.
-        </p>
+          <p className="lp-hero-description lp-rise" style={{ animationDelay: '240ms' }}>
+            Exploring the mysteries of the cosmos through astronomy, astrophysics, research, and curiosity.
+          </p>
 
-        <div className="lp-rise flex flex-col sm:flex-row items-center gap-4" style={{ animationDelay: '360ms' }}>
-          <Link href="/about" className="lp-btn lp-btn-primary">
-            Explore AstroNITR <Arrow />
-          </Link>
-          <Link href="/events" className="lp-btn lp-btn-ghost">
-            Discover Our Events
-          </Link>
+          <div className="lp-hero-actions lp-rise" style={{ animationDelay: '360ms' }}>
+            <Link href="/about" className="lp-btn lp-btn-primary">
+              Explore AstroNITR <Arrow />
+            </Link>
+            <Link href="/events" className="lp-btn lp-btn-ghost">
+              Discover Our Events
+            </Link>
+          </div>
+
+          <p className="lp-hero-meta lp-rise" style={{ animationDelay: '480ms' }}>
+            Curiosity is our navigation system
+          </p>
+        </div>
+
+        <div className="lp-hero-visual lp-rise" style={{ animationDelay: '220ms' }} role="img" aria-label="The Moon photographed by AstroNITR members">
+          <div className="lp-hero-orbit" aria-hidden>
+            <div className="lp-hero-planet">
+              <Image
+                src="/showcase/moon.jpg"
+                alt=""
+                fill
+                priority
+                sizes="(max-width: 700px) 74vw, (max-width: 900px) 40vw, 510px"
+              />
+            </div>
+            <span className="lp-orbit-satellite" aria-hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 3v18M3 12h18M7.5 7.5l9 9m0-9-9 9" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </span>
+          </div>
+          <div className="lp-hero-caption">
+            <strong>Field study · 001</strong>
+            <span>The Moon · 384,400 km</span>
+          </div>
         </div>
       </div>
 

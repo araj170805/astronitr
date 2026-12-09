@@ -29,7 +29,7 @@ export default function AboutPage() {
         {TIMELINE.map((t, i) => (
           <div
             key={t.year}
-            className="flex gap-6 items-start rounded-2xl p-7"
+            className="lp-content-card flex gap-6 items-start rounded-2xl p-5 sm:p-7"
             style={{
               background: 'rgba(13,17,38,0.55)',
               border: '1px solid rgba(0,240,255,0.12)',

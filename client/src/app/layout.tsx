@@ -32,13 +32,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${instrument.variable} ${inter.variable} h-full`}>
+    <html lang="en" className={`${instrument.variable} ${inter.variable} h-full`} data-scroll-behavior="smooth">
       <body
         className="min-h-full flex flex-col antialiased"
         style={{ background: "#050711", color: "#f8fafc", fontFamily: "var(--font-inter), sans-serif" }}
       >
         <AuthProvider>
-          <SpaceBackground astronaut={false} />
+          <SpaceBackground astronaut />
           <Navbar />
           {children}
           <Footer />

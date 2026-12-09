@@ -1,4 +1,3 @@
-import './landing.css';
 import HeroSection from '@/components/HeroSection';
 import MarqueeStrip from '@/components/home/MarqueeStrip';
 import AboutEditorial from '@/components/home/AboutEditorial';

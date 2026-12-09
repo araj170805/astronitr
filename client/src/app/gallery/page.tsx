@@ -65,7 +65,7 @@ export default function GalleryPage() {
               <button
                 key={g._id}
                 onClick={() => setActiveIndex(i)}
-                className="relative w-full rounded-xl overflow-hidden group block break-inside-avoid mb-4 text-left"
+                className="lp-content-card relative w-full rounded-xl overflow-hidden group block break-inside-avoid mb-4 text-left"
                 style={{ border: '1px solid rgba(255,255,255,0.08)', background: '#10182a' }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}

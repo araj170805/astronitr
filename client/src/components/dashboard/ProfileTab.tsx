@@ -28,12 +28,7 @@ export default function ProfileTab() {
 
   return (
     <div
-      className="rounded-2xl p-8 sm:p-10 max-w-2xl mx-auto"
-      style={{
-        background: 'rgba(13,17,38,0.55)',
-        border: '1px solid rgba(0,240,255,0.12)',
-        backdropFilter: 'blur(12px)',
-      }}
+      className="lp-panel rounded-2xl p-6 sm:p-10 max-w-2xl mx-auto"
     >
       <div className="flex items-center gap-6 mb-8">
         <div

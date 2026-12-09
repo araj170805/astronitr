@@ -28,7 +28,7 @@ const CLUB = [
 export default function Footer() {
   const socials = SOCIALS.filter((s) => s.href);
   return (
-    <footer className="relative z-10 mt-auto px-4 sm:px-6 pt-16 pb-8" style={{ borderTop: '1px solid var(--lp-line)', background: 'rgba(5,7,17,0.7)' }}>
+    <footer className="site-footer relative z-10 mt-auto px-4 sm:px-6 pt-16 pb-8" style={{ borderTop: '1px solid var(--lp-line)', background: 'rgba(5,7,17,0.7)' }}>
       <div className="max-w-6xl mx-auto grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
           <Link href="/" className="inline-flex items-center gap-3">

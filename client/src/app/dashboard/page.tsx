@@ -64,14 +64,15 @@ function DashboardInner() {
           <Link
             key={t.id}
             href={`/dashboard?tab=${t.id}`}
-            className="rounded-full px-4 py-2 text-[11px] font-semibold tracking-[0.15em] uppercase transition-all duration-300"
+            className="dashboard-tab rounded-full px-4 py-2 text-[11px] font-semibold tracking-[0.15em] uppercase transition-all duration-300"
+            aria-current={tab === t.id ? 'page' : undefined}
             style={
               tab === t.id
-                ? { background: 'linear-gradient(90deg,#00f0ff,#a200ff)', color: '#050816' }
+                ? { background: 'linear-gradient(105deg,#8ee8ff,#9b8cff)', color: '#07101f', border: '1px solid rgba(190,225,255,0.34)' }
                 : {
-                    border: '1px solid rgba(0,240,255,0.25)',
-                    color: 'rgba(226,232,240,0.7)',
-                    background: 'rgba(0,240,255,0.04)',
+                    border: '1px solid rgba(159,184,224,0.18)',
+                    color: 'rgba(218,228,247,0.78)',
+                    background: 'rgba(12,20,38,0.52)',
                   }
             }
           >
