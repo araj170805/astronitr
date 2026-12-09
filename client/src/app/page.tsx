@@ -16,20 +16,12 @@ export default function Home() {
       <MarqueeStrip />
       <AboutEditorial />
       <WhatWeDo />
-      <section id="events" className="relative z-10">
-        <EventsPreview />
-      </section>
-      <section id="gallery" className="relative z-10">
-        <SkyShowcase />
-      </section>
-      <section id="blog" className="relative z-10">
-        <BlogsPreview />
-      </section>
+      <EventsPreview />
+      <SkyShowcase />
+      <BlogsPreview />
       <NewsSection />
       <CtaBand />
-      <section id="contact" className="relative z-10">
-        <ContactSection />
-      </section>
+      <ContactSection />
     </main>
   );
 }

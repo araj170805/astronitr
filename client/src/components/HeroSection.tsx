@@ -71,7 +71,7 @@ export default function HeroSection() {
             </span>
           </div>
           <div className="lp-hero-caption">
-            <strong>Field study · 001</strong>
+            <strong>Observed from campus</strong>
             <span>The Moon · 384,400 km</span>
           </div>
         </div>

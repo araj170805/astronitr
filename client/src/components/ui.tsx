@@ -13,8 +13,9 @@ export const neonButton = (primary = true): CSSProperties => ({
 
 export function Spinner({ label }: { label?: string }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-4 py-20">
+    <div role="status" aria-live="polite" className="flex flex-col items-center justify-center gap-4 py-20">
       <div
+        aria-hidden="true"
         className="w-9 h-9 rounded-full animate-spin"
         style={{ border: '1px solid rgba(159,184,224,0.18)', borderTopColor: '#65d9ff', boxShadow: '0 0 20px rgba(101,217,255,0.1)' }}
       />
@@ -72,7 +73,7 @@ export function Alert({ kind, children }: { kind: 'error' | 'success'; children:
 
 export function EmptyState({ message }: { message: string }) {
   return (
-    <div className="text-center py-16 rounded-2xl" style={{ ...glassCard, borderStyle: 'dashed' }}>
+    <div role="status" className="text-center py-16 rounded-2xl" style={{ ...glassCard, borderStyle: 'dashed' }}>
       <p className="tracking-[0.2em] uppercase text-xs"       style={{ color: '#9aa8c3' }}>
         {message}
       </p>

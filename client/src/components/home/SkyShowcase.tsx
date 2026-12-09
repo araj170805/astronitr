@@ -4,7 +4,7 @@ import Reveal from '@/components/Reveal';
 /* images live in client/public/showcase/ */
 export default function SkyShowcase() {
   return (
-    <section className="relative z-10 px-4 sm:px-6 py-24 sm:py-32">
+    <section id="gallery" className="relative z-10 px-4 sm:px-6 py-24 sm:py-32">
       <div className="max-w-6xl mx-auto">
         <Reveal className="text-center max-w-2xl mx-auto mb-14">
           <p className="lp-eyebrow">Captured light</p>
